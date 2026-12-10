@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rethanesh Bus Service – Live Website Animations</title>
+  <link rel="icon" href="./assets/logo.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Preload ONLY Section A (above-the-fold hero) assets -->
+  <link rel="preload" as="image" href="./assets/hero-bg.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./assets/bus-hero-left.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./assets/bus-hero-right.webp" type="image/webp" />
+
+  <link rel="stylesheet" href="./css/rb-animations.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #06204e;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       SECTION A – HERO (16:9, full-bleed, replays softly every ~12s)
+       Paste this standalone <section class="rb-hero"> anywhere.
+       ======================================================================= -->
+  <section class="rb-hero" aria-label="Rethanesh Bus Service Hero Showcase">
+    <div class="rb-stage">
+      <img
+        src="./assets/hero-bg.webp"
+        alt="Hill temple gopuram surrounded by green forest and mountains"
+        class="rb-bg-img rb-hero__bg"
+        decoding="async"
+      />
+
+      <!-- Sun glow, soft clouds & drifting birds -->
+      <div class="rb-hero__sun-glow" aria-hidden="true"></div>
+
+      <svg class="rb-cloud rb-hero__cloud--1" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+        <path d="M25 55h168c13 0 22-8 22-18 0-10-9-18-20-18-3 0-7 1-10 2-6-12-19-20-34-20-18 0-33 11-37 26-4-2-9-4-15-4-14 0-26 10-28 22-3-1-6-2-10-2-10 0-18 7-18 16 0 7 6 12 12 12z" fill="rgba(255,255,255,0.68)"/>
+      </svg>
+
+      <svg class="rb-cloud rb-hero__cloud--2" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+        <path d="M25 55h168c13 0 22-8 22-18 0-10-9-18-20-18-3 0-7 1-10 2-6-12-19-20-34-20-18 0-33 11-37 26-4-2-9-4-15-4-14 0-26 10-28 22-3-1-6-2-10-2-10 0-18 7-18 16 0 7 6 12 12 12z" fill="rgba(255,255,255,0.58)"/>
+      </svg>
+
+      <svg class="rb-hero__bird rb-hero__bird--1" viewBox="0 0 32 14" fill="none" aria-hidden="true">
+        <path d="M2 10C7 4 12 4 16 9C20 4 25 4 30 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <svg class="rb-hero__bird rb-hero__bird--2" viewBox="0 0 32 14" fill="none" aria-hidden="true">
+        <path d="M2 10C7 4 12 4 16 9C20 4 25 4 30 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <svg class="rb-hero__bird rb-hero__bird--3" viewBox="0 0 32 14" fill="none" aria-hidden="true">
+        <path d="M2 10C7 4 12 4 16 9C20 4 25 4 30 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+
+      <!-- 4 Info Cards (real selectable SEO text) -->
+      <article class="rb-stat-card rb-stat-card--safe rb-seo-text">
+        <span class="rb-stat-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="rb-stat-num" data-rb-stat="safety">100%</p>
+        <p class="rb-stat-label" data-rb-label="safety">Safe &amp; Comfort</p>
+      </article>
+
+      <article class="rb-stat-card rb-stat-card--dest rb-seo-text">
+        <div class="rb-pill-row">
+          <span class="rb-circle-thumb" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#bae6fd"/><path d="M0 32L14 14l10 12 8-8 8 14H0z" fill="#15803d"/><circle cx="29" cy="11" r="4" fill="#fbbf24"/></svg>
+          </span>
+          <span class="rb-circle-thumb" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#e0f2fe"/><rect y="26" width="40" height="14" fill="#0284c7"/><path d="M10 26L17 10h6l7 16H10z" fill="#b45309"/></svg>
+          </span>
+          <span class="rb-circle-thumb" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fef3c7"/><path d="M0 30c8-6 18-6 26 0s10 4 14 0v10H0V30z" fill="#0ea5e9"/><rect x="17" y="10" width="6" height="18" fill="#ef4444"/></svg>
+          </span>
+          <span class="rb-circle-thumb" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#dcfce7"/><path d="M0 28Q20 14 40 28V40H0Z" fill="#16a34a"/><circle cx="12" cy="12" r="5" fill="#fde047"/></svg>
+          </span>
+          <span class="rb-circle-pill-count" data-rb-stat="destinations">20+</span>
+        </div>
+        <p class="rb-stat-sub" data-rb-label="destinations">Destinations</p>
+      </article>
+
+      <article class="rb-stat-card rb-stat-card--services rb-seo-text">
+        <span class="rb-stat-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M17 17L7 7M7 7H15M7 7V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="rb-stat-num" data-rb-stat="services">30+</p>
+        <p class="rb-stat-label" data-rb-label="services">Monthly Services</p>
+      </article>
+
+      <article class="rb-stat-card rb-stat-card--cust rb-seo-text">
+        <div class="rb-pill-row">
+          <span class="rb-circle-thumb" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fef08a"/><circle cx="20" cy="16" r="7" fill="#78350f"/><path d="M8 38c0-7 5-11 12-11s12 4 12 11" fill="#db2777"/><circle cx="20" cy="17" r="5.5" fill="#fed7aa"/></svg>
+          </span>
+          <span class="rb-circle-thumb" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#bfdbfe"/><path d="M8 38c0-7 5-11 12-11s12 4 12 11" fill="#0e3480"/><circle cx="20" cy="16" r="6" fill="#fdba74"/><path d="M13 13c2-5 12-5 14 0H13z" fill="#1e293b"/></svg>
+          </span>
+          <span class="rb-circle-thumb" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#bbf7d0"/><path d="M8 38c0-7 5-11 12-11s12 4 12 11" fill="#059669"/><circle cx="20" cy="16" r="6" fill="#fde68a"/><path d="M13 14c1-6 13-6 14 0" fill="#451a03"/></svg>
+          </span>
+          <span class="rb-circle-pill-count" data-rb-stat="customers">5k+</span>
+        </div>
+        <p class="rb-stat-sub" data-rb-label="customers">Happy Customers</p>
+      </article>
+
+      <!-- Ground Shadows + Two Blue Rethanesh Buses -->
+      <div class="rb-hero__shadow rb-hero__shadow--left" aria-hidden="true"></div>
+      <div class="rb-hero__shadow rb-hero__shadow--right" aria-hidden="true"></div>
+
+      <div class="rb-hero__bus-wrap rb-hero__bus-wrap--left">
+        <div class="rb-hero__bus-bob">
+          <img
+            src="./assets/bus-hero-left.webp"
+            alt="Rethanesh Bus Service blue AC coach left view"
+            class="rb-hero__bus-img"
+            decoding="async"
+          />
+          <span class="rb-headlight-glow rb-hero__hl-l1" aria-hidden="true"></span>
+          <span class="rb-headlight-glow rb-hero__hl-l2" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="rb-hero__bus-wrap rb-hero__bus-wrap--right">
+        <div class="rb-hero__bus-bob">
+          <img
+            src="./assets/bus-hero-right.webp"
+            alt="Rethanesh Bus Service blue AC coach right view"
+            class="rb-hero__bus-img"
+            decoding="async"
+          />
+          <span class="rb-headlight-glow rb-hero__hl-r1" aria-hidden="true"></span>
+          <span class="rb-headlight-glow rb-hero__hl-r2" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Pale Cream/White Dissolve Veil -->
+      <div class="rb-hero__wash" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION B – TRUST STRIP (16:9, tropical palm highway & front coach)
+       Paste this standalone <section class="rb-trust"> anywhere.
+       ======================================================================= -->
+  <section class="rb-trust" aria-label="Rethanesh Trust Pillars">
+    <div class="rb-stage">
+      <img
+        src="./assets/road-palm-bg.webp"
+        alt="Tropical palm-lined highway beneath twin green mountains"
+        class="rb-bg-img rb-trust__bg"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <svg class="rb-cloud rb-trust__cloud rb-trust__cloud--1" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+        <path d="M25 55h168c13 0 22-8 22-18 0-10-9-18-20-18-3 0-7 1-10 2-6-12-19-20-34-20-18 0-33 11-37 26-4-2-9-4-15-4-14 0-26 10-28 22-3-1-6-2-10-2-10 0-18 7-18 16 0 7 6 12 12 12z" fill="rgba(255,255,255,0.62)"/>
+      </svg>
+      <svg class="rb-cloud rb-trust__cloud rb-trust__cloud--2" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+        <path d="M25 55h168c13 0 22-8 22-18 0-10-9-18-20-18-3 0-7 1-10 2-6-12-19-20-34-20-18 0-33 11-37 26-4-2-9-4-15-4-14 0-26 10-28 22-3-1-6-2-10-2-10 0-18 7-18 16 0 7 6 12 12 12z" fill="rgba(255,255,255,0.52)"/>
+      </svg>
+
+      <!-- Three Dark-Navy Glass Cards -->
+      <div class="rb-trust__cards">
+        <article class="rb-trust-card rb-seo-text">
+          <div class="rb-trust-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#facc15" stroke="#0e3480" stroke-width="1.6"/><path d="M9 12.2L11.2 14.4L15.5 9.8" stroke="#0e3480" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="rb-trust-card__text">
+            <h2 class="rb-trust-card__title">SAFE SERVICE</h2>
+            <p class="rb-trust-card__sub">Your safety is our priority</p>
+          </div>
+          <span class="rb-trust-card__line" aria-hidden="true"></span>
+        </article>
+
+        <article class="rb-trust-card rb-seo-text">
+          <div class="rb-trust-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0e3480" stroke-width="2"/><path d="M12 7V12L15.5 14" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="rb-trust-card__text">
+            <h2 class="rb-trust-card__title">ON TIME</h2>
+            <p class="rb-trust-card__sub">Punctual departures, every trip</p>
+          </div>
+          <span class="rb-trust-card__line" aria-hidden="true"></span>
+        </article>
+
+        <article class="rb-trust-card rb-seo-text">
+          <div class="rb-trust-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L14.7 8.5L20.8 9.4L16.4 13.7L17.4 19.8L12 16.9L6.6 19.8L7.6 13.7L3.2 9.4L9.3 8.5L12 3Z" fill="#0284c7" stroke="#0e3480" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="rb-trust-card__text">
+            <h2 class="rb-trust-card__title">TRUST OUR BRAND</h2>
+            <p class="rb-trust-card__sub">Rethanesh Bus Service</p>
+          </div>
+          <span class="rb-trust-card__line" aria-hidden="true"></span>
+        </article>
+      </div>
+
+      <!-- Front-View Bus Zooming From Vanishing Point -->
+      <div class="rb-trust__bus-stage">
+        <div class="rb-trust__bus-drive">
+          <div class="rb-trust__bus-idle">
+            <div class="rb-trust__bus-shadow" aria-hidden="true"></div>
+            <img
+              src="./assets/bus-blue-front.webp"
+              alt="Rethanesh Bus Service front coach arriving down highway"
+              class="rb-trust__bus-img"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="rb-trust__hl rb-trust__hl--left" aria-hidden="true"></span>
+            <span class="rb-trust__hl rb-trust__hl--right" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION C – ROUTES BANNER (16:5.5 wide banner, endless seamless loop)
+       Paste this standalone <section class="rb-routes"> anywhere.
+       ======================================================================= -->
+  <section class="rb-routes" aria-label="Rethanesh Bus Routes Across South India">
+    <div class="rb-stage">
+      <img
+        src="./assets/chennai-central-bg.webp"
+        alt="Chennai Central railway heritage building under bright blue sky"
+        class="rb-bg-img rb-routes__bg"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <svg class="rb-cloud rb-routes__cloud rb-routes__cloud--1" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+        <path d="M25 55h168c13 0 22-8 22-18 0-10-9-18-20-18-3 0-7 1-10 2-6-12-19-20-34-20-18 0-33 11-37 26-4-2-9-4-15-4-14 0-26 10-28 22-3-1-6-2-10-2-10 0-18 7-18 16 0 7 6 12 12 12z" fill="rgba(255,255,255,0.58)"/>
+      </svg>
+      <svg class="rb-cloud rb-routes__cloud rb-routes__cloud--2" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+        <path d="M25 55h168c13 0 22-8 22-18 0-10-9-18-20-18-3 0-7 1-10 2-6-12-19-20-34-20-18 0-33 11-37 26-4-2-9-4-15-4-14 0-26 10-28 22-3-1-6-2-10-2-10 0-18 7-18 16 0 7 6 12 12 12z" fill="rgba(255,255,255,0.5)"/>
+      </svg>
+
+      <!-- Top Solid Navy Header Panel -->
+      <div class="rb-routes__panel">
+        <span class="rb-routes__edge-glow" aria-hidden="true"></span>
+        <span class="rb-routes__panel-shine" aria-hidden="true"></span>
+
+        <div class="rb-routes__logo-card">
+          <img
+            src="./assets/logo.webp"
+            alt="Rethanesh Bus Service logo"
+            class="rb-routes__logo-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="rb-routes__heading-wrap rb-seo-text">
+          <h2 class="rb-routes__title">OUR ROUTES</h2>
+          <p class="rb-routes__subtitle">Book with Rethanesh</p>
+        </div>
+
+        <div class="rb-routes__divider" aria-hidden="true"></div>
+
+        <!-- 6 Route Pills in 3x2 Grid (hydrated from RB_CONFIG, fallback HTML for SEO) -->
+        <div class="rb-routes__grid">
+          <div class="rb-route-chip rb-seo-text"><span class="rb-chip-dot"></span><span class="rb-chip-origin">Coimbatore</span><span class="rb-chip-arrow">-&gt;</span><span class="rb-chip-dest">Chennai</span></div>
+          <div class="rb-route-chip rb-seo-text"><span class="rb-chip-dot"></span><span class="rb-chip-origin">Coimbatore</span><span class="rb-chip-arrow">-&gt;</span><span class="rb-chip-dest">Bangalore</span></div>
+          <div class="rb-route-chip rb-seo-text"><span class="rb-chip-dot"></span><span class="rb-chip-origin">Coimbatore</span><span class="rb-chip-arrow">-&gt;</span><span class="rb-chip-dest">Madurai</span></div>
+          <div class="rb-route-chip rb-seo-text"><span class="rb-chip-dot"></span><span class="rb-chip-origin">Chennai</span><span class="rb-chip-arrow">-&gt;</span><span class="rb-chip-dest">Coimbatore</span></div>
+          <div class="rb-route-chip rb-seo-text"><span class="rb-chip-dot"></span><span class="rb-chip-origin">Bangalore</span><span class="rb-chip-arrow">-&gt;</span><span class="rb-chip-dest">Coimbatore</span></div>
+          <div class="rb-route-chip rb-seo-text"><span class="rb-chip-dot"></span><span class="rb-chip-origin">Coimbatore</span><span class="rb-chip-arrow">-&gt;</span><span class="rb-chip-dest">Salem</span></div>
+        </div>
+      </div>
+
+      <!-- Continuous Seamless Left-to-Right Bus Convoy -->
+      <div class="rb-routes__road-lane" aria-hidden="true">
+        <div class="rb-bus-runner">
+          <div class="rb-bus-runner__chassis">
+            <div class="rb-bus-runner__shadow"></div>
+            <img src="./assets/bus-blue-side.webp" alt="" class="rb-bus-runner__img" loading="lazy" decoding="async" />
+            <span class="rb-wheel rb-wheel--rear"></span>
+            <span class="rb-wheel rb-wheel--front"></span>
+          </div>
+        </div>
+        <div class="rb-bus-runner">
+          <div class="rb-bus-runner__chassis">
+            <div class="rb-bus-runner__shadow"></div>
+            <img src="./assets/bus-blue-side.webp" alt="" class="rb-bus-runner__img" loading="lazy" decoding="async" />
+            <span class="rb-wheel rb-wheel--rear"></span>
+            <span class="rb-wheel rb-wheel--front"></span>
+          </div>
+        </div>
+        <div class="rb-bus-runner">
+          <div class="rb-bus-runner__chassis">
+            <div class="rb-bus-runner__shadow"></div>
+            <img src="./assets/bus-blue-side.webp" alt="" class="rb-bus-runner__img" loading="lazy" decoding="async" />
+            <span class="rb-wheel rb-wheel--rear"></span>
+            <span class="rb-wheel rb-wheel--front"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./js/rb-animations.js" defer></script>
+</body>
+</html>

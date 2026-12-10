@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeSpeed;
+  }
+  body {
+    background-color: #f4f7fb;
+    color: #0b1f4b;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+  }
+  /* GPU-accelerate all transitions */
+  * {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  img, video {
+    content-visibility: auto;
+  }
+}
+
+/* GPU-accelerated hover scale — avoids layout recalc */
+.group:hover .group-hover\:scale-105 {
+  transform: scale(1.05) translateZ(0);
+  will-change: transform;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.brand-italic {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth 60fps transitions — only animate compositor properties */
+.transition-all {
+  transition-property: transform, opacity, box-shadow, border-color, background-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Hero fade-up — GPU only (transform + opacity) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px) translateZ(0); }
+  to   { opacity: 1; transform: translateY(0)    translateZ(0); }
+}
+
+/* Prevent scroll jank */
+section {
+  contain: layout style;
+}

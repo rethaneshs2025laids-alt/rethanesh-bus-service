@@ -1,0 +1,282 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id              String           @id @default(cuid())
+  name            String?
+  email           String?          @unique
+  phone           String?          @unique
+  otpCode         String?
+  otpExpiresAt    DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  bookings        Booking[]
+  savedPassengers SavedPassenger[]
+  enquiries       Enquiry[]
+
+  @@index([email])
+  @@index([phone])
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("SUPER_ADMIN") // SUPER_ADMIN | STAFF | COUNTER_AGENT
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SavedPassenger {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  age       Int
+  gender    String   // MALE | FEMALE | OTHER
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Bus {
+  id          String   @id @default(cuid())
+  name        String
+  busNumber   String   @unique
+  busType     String   // AC_SLEEPER | AC_SEATER | NON_AC_SEATER | AC_SEATER_SLEEPER
+  layoutType  String   // 2X2_SEATER | 2P1_SLEEPER
+  totalSeats  Int
+  amenities   String   // JSON string array e.g. ["AC","WiFi","Charging","Water","Blanket","CCTV","GPS"]
+  imageUrl    String   @default("/assets/buses.png")
+  imageFocus  String   @default("center") // CSS object-position crop of buses.png
+  rating      Float    @default(4.8)
+  reviewCount Int      @default(124)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  seats       Seat[]
+  trips       Trip[]
+
+  @@index([busType])
+}
+
+model Seat {
+  id          String     @id @default(cuid())
+  busId       String
+  bus         Bus        @relation(fields: [busId], references: [id], onDelete: Cascade)
+  seatNumber  String
+  deck        String     @default("LOWER") // LOWER | UPPER
+  row         Int
+  col         Int
+  seatType    String     @default("SEATER") // SEATER | SLEEPER
+  isLadies    Boolean    @default(false)
+  isWindow    Boolean    @default(false)
+  priceDelta  Float      @default(0) // extra amount over baseFare
+  locks       SeatLock[]
+  passengers  Passenger[]
+
+  @@unique([busId, seatNumber])
+  @@index([busId])
+}
+
+model Route {
+  id             String   @id @default(cuid())
+  origin         String
+  destination    String
+  distanceKm     Int
+  durationMins   Int
+  boardingPoints String   // JSON array of { name, timeOffsetMins, address, mapUrl }
+  droppingPoints String   // JSON array of { name, timeOffsetMins, address, mapUrl }
+  popular        Boolean  @default(false)
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  trips          Trip[]
+
+  @@unique([origin, destination])
+  @@index([origin, destination])
+}
+
+model Trip {
+  id            String     @id @default(cuid())
+  busId         String
+  bus           Bus        @relation(fields: [busId], references: [id], onDelete: Cascade)
+  routeId       String
+  route         Route      @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  travelDate    String     // YYYY-MM-DD for reliable date queries
+  departureTime String     // HH:mm (24h) e.g. "21:30"
+  arrivalTime   String     // HH:mm (24h) e.g. "05:30"
+  arrivalNextDay Boolean   @default(true)
+  baseFare      Float
+  status        String     @default("SCHEDULED") // SCHEDULED | DEPARTED | COMPLETED | CANCELLED
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  seatLocks     SeatLock[]
+  bookings      Booking[]
+
+  @@index([routeId, travelDate])
+  @@index([travelDate, status])
+}
+
+model SeatLock {
+  id        String   @id @default(cuid())
+  tripId    String
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  seatId    String
+  seat      Seat     @relation(fields: [seatId], references: [id], onDelete: Cascade)
+  sessionId String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([tripId, seatId])
+  @@index([expiresAt])
+  @@index([sessionId])
+}
+
+model Booking {
+  id                String      @id @default(cuid())
+  bookingRef        String      @unique // e.g., RBS-2026-000123
+  pnr               String      @unique // e.g., PNR847291
+  userId            String?
+  user              User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  tripId            String
+  trip              Trip        @relation(fields: [tripId], references: [id])
+  contactName       String
+  contactPhone      String
+  contactEmail      String
+  boardingPoint     String
+  droppingPoint     String
+  baseFare          Float
+  gstAmount         Float
+  convenienceFee    Float
+  insuranceFee      Float       @default(0)
+  discountAmount    Float       @default(0)
+  totalAmount       Float
+  couponCode        String?
+  gstNumber         String?
+  gstCompanyName    String?
+  bookingChannel    String      @default("ONLINE") // ONLINE | COUNTER
+  status            String      @default("CONFIRMED") // PENDING | CONFIRMED | CANCELLED | RESCHEDULE_REQUESTED
+  rescheduleNote    String?
+  cancelledAt       DateTime?
+  cancellationReason String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  passengers        Passenger[]
+  payment           Payment?
+  invoice           Invoice?
+  refund            Refund?
+
+  @@index([bookingRef])
+  @@index([contactPhone])
+  @@index([contactEmail])
+  @@index([userId])
+  @@index([tripId])
+}
+
+model Passenger {
+  id         String  @id @default(cuid())
+  bookingId  String
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  seatId     String
+  seat       Seat    @relation(fields: [seatId], references: [id])
+  seatNumber String
+  name       String
+  age        Int
+  gender     String  // MALE | FEMALE | OTHER
+  fare       Float
+
+  @@index([bookingId])
+  @@index([seatId])
+}
+
+model Payment {
+  id                 String   @id @default(cuid())
+  bookingId          String   @unique
+  booking            Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  provider           String   @default("RAZORPAY") // RAZORPAY | COUNTER | TEST_SIMULATOR
+  razorpayOrderId    String?  @unique
+  razorpayPaymentId  String?  @unique
+  razorpaySignature  String?
+  method             String   @default("UPI") // UPI | CARD | NETBANKING | WALLET | CASH
+  amount             Float
+  currency           String   @default("INR")
+  status             String   @default("PENDING") // PENDING | PAID | FAILED | REFUNDED
+  rawPayload         String?
+  paidAt             DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([razorpayOrderId])
+  @@index([status])
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  invoiceNumber String   @unique // e.g., INV-RBS-2026-000123
+  bookingId     String   @unique
+  booking       Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  issuedAt      DateTime @default(now())
+  taxableAmount Float
+  cgstAmount    Float
+  sgstAmount    Float
+  totalAmount   Float
+  customerGstin String?
+  companyGstin  String   @default("33AABCR4829L1Z5")
+}
+
+model Coupon {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  description     String
+  discountType    String   // PERCENT | FLAT
+  discountValue   Float
+  maxDiscount     Float?
+  minOrderAmount  Float    @default(0)
+  active          Boolean  @default(true)
+  expiresAt       DateTime?
+  usageCount      Int      @default(0)
+  usageLimit      Int      @default(1000)
+  createdAt       DateTime @default(now())
+}
+
+model Refund {
+  id                String    @id @default(cuid())
+  bookingId         String    @unique
+  booking           Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  razorpayRefundId  String?
+  amount            Float
+  reason            String
+  policyTier        String    // e.g. "75% (>24h)" | "50% (12-24h)" | "0% (<12h)"
+  status            String    @default("PROCESSED") // INITIATED | PROCESSED | FAILED
+  processedAt       DateTime  @default(now())
+}
+
+model Enquiry {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name        String
+  phone       String
+  email       String?
+  serviceType String   // GENERAL | CHARTER | WEDDING | CORPORATE | SUPPORT
+  travelDate  String?
+  routeInfo   String?
+  passengers  Int?
+  message     String
+  status      String   @default("NEW") // NEW | IN_PROGRESS | RESOLVED
+  adminNotes  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+}

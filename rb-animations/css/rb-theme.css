@@ -1,0 +1,410 @@
+/* ============================================================
+   rb-theme.css — Rethanesh Bus Service Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Poppins:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rb-orange:       #FF9819;
+  --rb-blue:         #1F9ADB;
+  --rb-text:         #1a1a2e;
+  --rb-white:        #ffffff;
+  --rb-shadow:       0 8px 32px rgba(31,154,219,0.18);
+  --rb-shadow-hover: 0 14px 40px rgba(31,154,219,0.28);
+  --rb-radius-card:  24px;
+  --rb-font-head:    'Nunito', sans-serif;
+  --rb-font-body:    'Poppins', sans-serif;
+  --rb-nav-h:        68px;
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+  background: #0d1b2a;
+}
+
+body {
+  font-family: var(--rb-font-body);
+  font-weight: 400;
+  color: var(--rb-text);
+  background: transparent;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Background Video ── */
+.rb-bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.rb-bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.30);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.rb-poster-mode {
+  background-image: url('../assets/video/rethanesh_bg_poster.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* ── Container ── */
+.rb-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+/* ── Utility ── */
+.rb-orange { color: var(--rb-orange); }
+.rb-blue   { color: var(--rb-blue); }
+
+.rb-pill {
+  display: inline-block;
+  background: var(--rb-blue);
+  color: var(--rb-white);
+  font-family: var(--rb-font-body);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 6px 20px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+/* ── Buttons ── */
+.rb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--rb-font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  padding: 13px 34px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.rb-btn--primary {
+  background: var(--rb-orange);
+  color: var(--rb-white);
+  box-shadow: 0 4px 18px rgba(255,152,25,0.4);
+}
+.rb-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255,152,25,0.5);
+}
+
+/* ── Navbar ── */
+.rb-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.rb-navbar--scrolled {
+  background: rgba(255,255,255,0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 20px rgba(31,154,219,0.14);
+}
+.rb-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--rb-nav-h);
+}
+.rb-navbar__logo img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+.rb-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.rb-navbar__link {
+  font-family: var(--rb-font-body);
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--rb-white);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s;
+}
+.rb-navbar--scrolled .rb-navbar__link { color: var(--rb-text); }
+.rb-navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 2px;
+  background: var(--rb-orange);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+.rb-navbar__link:hover { color: var(--rb-orange); }
+.rb-navbar--scrolled .rb-navbar__link:hover { color: var(--rb-blue); }
+.rb-navbar__link:hover::after,
+.rb-navbar__link--active::after { width: 100%; }
+
+.rb-navbar__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.rb-navbar__burger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--rb-white);
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.rb-navbar--scrolled .rb-navbar__burger span { background: var(--rb-blue); }
+.rb-navbar__burger.rb-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.rb-navbar__burger.rb-open span:nth-child(2) { opacity: 0; }
+.rb-navbar__burger.rb-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.rb-navbar__drawer {
+  display: none;
+  flex-direction: column;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  padding: 12px 0 20px;
+  border-top: 1px solid rgba(31,154,219,0.1);
+}
+.rb-navbar__drawer.rb-open { display: flex; }
+.rb-navbar__drawer .rb-navbar__link {
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: var(--rb-text);
+}
+
+/* ── Sections ── */
+.rb-section {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(60px, 8vw, 110px);
+  background: transparent;
+}
+
+.rb-section__heading {
+  font-family: var(--rb-font-head);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* ── Hero ── */
+.rb-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--rb-nav-h);
+}
+.rb-hero__content { text-align: center; padding-block: 60px; }
+.rb-hero__heading {
+  font-family: var(--rb-font-head);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.15;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.rb-hero__sub {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--rb-white);
+  letter-spacing: 0.14em;
+  margin-bottom: 36px;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+}
+
+/* ── About ── */
+.rb-about { background: rgba(255,255,255,0.55); backdrop-filter: blur(6px); }
+.rb-about__inner { text-align: center; }
+.rb-about__heading {
+  font-family: var(--rb-font-head);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+.rb-about__para {
+  max-width: 780px;
+  margin-inline: auto;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--rb-text);
+  margin-bottom: 52px;
+}
+
+/* ── Stat Cards ── */
+.rb-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.rb-stat-card {
+  position: relative;
+  background: var(--rb-white);
+  border-radius: var(--rb-radius-card);
+  padding: 36px 24px 28px;
+  text-align: center;
+  box-shadow: var(--rb-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.rb-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--rb-shadow-hover);
+}
+.rb-stat-card__badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 28px; height: 28px;
+  background: var(--rb-blue);
+  color: var(--rb-white);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.rb-stat-card__number {
+  font-family: var(--rb-font-head);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.rb-stat-card__label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ── Routes ── */
+.rb-routes { background: rgba(236,249,255,0.60); backdrop-filter: blur(6px); }
+.rb-routes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.rb-route-card {
+  background: var(--rb-white);
+  border-radius: 18px;
+  padding: 22px 28px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--rb-blue);
+  box-shadow: var(--rb-shadow);
+  text-align: center;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, color 0.22s;
+}
+.rb-route-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--rb-shadow-hover);
+  color: var(--rb-orange);
+}
+
+/* ── Contact ── */
+.rb-contact {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+.rb-contact .rb-about__para { margin-bottom: 32px; }
+
+/* ── Footer ── */
+.rb-footer {
+  position: relative;
+  z-index: 2;
+  background: rgba(31,154,219,0.92);
+  color: var(--rb-white);
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ── WhatsApp Float ── */
+.rb-whatsapp {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #25D366;
+  color: var(--rb-white);
+  font-family: var(--rb-font-body);
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 11px 20px 11px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.rb-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+}
+
+/* ── Reveal Animation ── */
+.rb-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.55s ease calc(var(--rb-delay, 0s)),
+    transform 0.55s cubic-bezier(0.34,1.56,0.64,1) calc(var(--rb-delay, 0s));
+}
+.rb-reveal.rb-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .rb-reveal { opacity: 1; transform: none; transition: none; }
+  .rb-btn, .rb-stat-card, .rb-route-card, .rb-whatsapp { transition: none; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .rb-stats { grid-template-columns: repeat(2, 1fr); }
+  .rb-routes__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .rb-navbar__links { display: none; }
+  .rb-navbar__burger { display: flex; }
+}
+@media (max-width: 520px) {
+  .rb-stats { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .rb-routes__grid { grid-template-columns: 1fr; }
+  .rb-whatsapp span { display: none; }
+  .rb-whatsapp { padding: 13px; border-radius: 50%; }
+}
+@media (min-width: 1600px) {
+  .rb-container { max-width: 1400px; }
+}

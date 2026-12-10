@@ -1,0 +1,1080 @@
+/* ==========================================================================
+   Rethanesh Bus Service – Live DOM Animation System (Namespaced: rb-*)
+   Pure GPU-accelerated CSS transforms & opacity. Zero <video> or canvas.
+   ========================================================================== */
+
+.rb-hero,
+.rb-trust,
+.rb-routes {
+  --rb-navy-top: #0e3480;
+  --rb-navy-deep: #06204e;
+  --rb-cyan: #38bdf8;
+  --rb-blue: #0284c7;
+  --rb-brand-blue: #007ae5;
+  --rb-orange: #f97316;
+  --rb-white: #ffffff;
+  --rb-light-blue: #93c5fd;
+  --rb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --rb-ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.rb-hero *,
+.rb-trust *,
+.rb-routes * {
+  box-sizing: border-box;
+}
+
+/* Stage wrapper: responsive proportional scale via container units (360px -> 1920px) */
+.rb-stage {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.rb-seo-text {
+  user-select: text;
+}
+
+.rb-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Pause ALL animations cleanly when section scrolls out of viewport */
+.rb-section:not(.rb-is-visible) * {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   SECTION A – HERO (16:9, cream wash dissolve -> hill temple, 4 cards, 2 buses)
+   ========================================================================== */
+.rb-hero .rb-stage {
+  aspect-ratio: 16 / 9;
+  background: #faf6eb;
+}
+
+.rb-hero__bg {
+  object-position: center center;
+}
+
+/* Initial pale cream/white wash that dissolves out */
+.rb-hero__wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #fffef9 0%, #faf3e1 70%, #f5ebd2 100%);
+  z-index: 25;
+  opacity: 1;
+}
+
+.rb-hero.rb-play .rb-hero__wash {
+  animation: rbHeroWash 1.25s var(--rb-ease-out) forwards;
+}
+
+@keyframes rbHeroWash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Soft sun halo top-right next to gopuram */
+.rb-hero__sun-glow {
+  position: absolute;
+  left: 51%;
+  top: 2%;
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(251, 191, 36, 0.18) 48%, rgba(251, 191, 36, 0) 75%);
+  z-index: 2;
+  opacity: 0.7;
+  transform: scale(1);
+}
+
+.rb-hero.rb-is-visible .rb-hero__sun-glow {
+  animation: rbSunPulse 4.8s ease-in-out infinite;
+}
+
+@keyframes rbSunPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.55; }
+  50% { transform: scale(1.16); opacity: 0.9; }
+}
+
+/* Drifting clouds & birds */
+.rb-cloud {
+  position: absolute;
+  z-index: 3;
+  opacity: 0.65;
+  will-change: transform;
+}
+
+.rb-hero__cloud--1 { left: 4%; top: 9%; width: 16cqw; }
+.rb-hero__cloud--2 { right: 6%; top: 14%; width: 14cqw; opacity: 0.55; }
+
+.rb-hero.rb-is-visible .rb-hero__cloud--1 {
+  animation: rbCloudDriftRight 26s linear infinite;
+}
+.rb-hero.rb-is-visible .rb-hero__cloud--2 {
+  animation: rbCloudDriftLeft 32s linear infinite;
+}
+
+@keyframes rbCloudDriftRight {
+  0% { transform: translate3d(-4cqw, 0, 0); }
+  50% { transform: translate3d(5cqw, 0.4cqw, 0); }
+  100% { transform: translate3d(-4cqw, 0, 0); }
+}
+
+@keyframes rbCloudDriftLeft {
+  0% { transform: translate3d(4cqw, 0, 0); }
+  50% { transform: translate3d(-5cqw, -0.3cqw, 0); }
+  100% { transform: translate3d(4cqw, 0, 0); }
+}
+
+.rb-hero__bird {
+  position: absolute;
+  z-index: 4;
+  width: 2.1cqw;
+  color: rgba(55, 65, 81, 0.65);
+}
+
+.rb-hero__bird--1 { right: 16%; top: 17%; }
+.rb-hero__bird--2 { left: 28%; top: 11%; width: 1.5cqw; opacity: 0.55; }
+.rb-hero__bird--3 { right: 24%; top: 22%; width: 1.4cqw; opacity: 0.45; }
+
+.rb-hero.rb-is-visible .rb-hero__bird--1 {
+  animation: rbBirdGlide 18s ease-in-out infinite;
+}
+.rb-hero.rb-is-visible .rb-hero__bird--2 {
+  animation: rbBirdGlide 22s ease-in-out -6s infinite;
+}
+.rb-hero.rb-is-visible .rb-hero__bird--3 {
+  animation: rbBirdGlide 20s ease-in-out -11s infinite;
+}
+
+@keyframes rbBirdGlide {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4.5cqw, -1.2cqw, 0) scale(0.92); }
+}
+
+/* 4 Floating White Stat Cards */
+.rb-stat-card {
+  position: absolute;
+  z-index: 8;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 1.6cqw;
+  box-shadow: 0 1cqw 2.4cqw rgba(15, 23, 42, 0.14), 0 0.15cqw 0.4cqw rgba(15, 23, 42, 0.08);
+  padding: 1.4cqw 1.6cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 2cqw, 0) scale(0.84);
+}
+
+.rb-hero.rb-play .rb-stat-card--safe {
+  animation: rbCardPop 0.72s var(--rb-ease-spring) 0.55s forwards;
+}
+.rb-hero.rb-play .rb-stat-card--services {
+  animation: rbCardPop 0.72s var(--rb-ease-spring) 0.72s forwards;
+}
+.rb-hero.rb-play .rb-stat-card--dest {
+  animation: rbCardPop 0.72s var(--rb-ease-spring) 0.92s forwards;
+}
+.rb-hero.rb-play .rb-stat-card--cust {
+  animation: rbCardPop 0.72s var(--rb-ease-spring) 1.08s forwards;
+}
+
+@keyframes rbCardPop {
+  0% { opacity: 0; transform: translate3d(0, 2.2cqw, 0) scale(0.82); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.rb-stat-card--safe {
+  left: 18.8%;
+  top: 5.5%;
+  width: 15.2cqw;
+  min-height: 11.4cqw;
+}
+
+.rb-stat-card--services {
+  right: 18.8%;
+  top: 5.5%;
+  width: 15.2cqw;
+  min-height: 11.4cqw;
+}
+
+.rb-stat-card--dest {
+  left: 3.6%;
+  top: 25.5%;
+  width: 17.8cqw;
+  padding: 1.1cqw 1.2cqw;
+}
+
+.rb-stat-card--cust {
+  right: 3.4%;
+  top: 25.5%;
+  width: 17.8cqw;
+  padding: 1.1cqw 1.2cqw;
+}
+
+.rb-stat-badge {
+  position: absolute;
+  top: -0.9cqw;
+  width: 4.1cqw;
+  height: 3.5cqw;
+  border-radius: 0.8cqw;
+  background: linear-gradient(135deg, #1d9bf0 0%, #0284c7 100%);
+  box-shadow: 0 0.5cqw 1cqw rgba(2, 132, 199, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.rb-stat-card--safe .rb-stat-badge { right: -0.6cqw; }
+.rb-stat-card--services .rb-stat-badge { left: -0.6cqw; }
+
+.rb-stat-badge svg {
+  width: 1.8cqw;
+  height: 1.8cqw;
+}
+
+.rb-stat-num {
+  margin: 0.7cqw 0 0.2cqw;
+  font-size: 2.45cqw;
+  line-height: 1.08;
+  font-weight: 700;
+  color: var(--rb-orange);
+  letter-spacing: -0.02em;
+}
+
+.rb-stat-label {
+  margin: 0;
+  font-size: 1.05cqw;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--rb-blue);
+}
+
+.rb-stat-sub {
+  margin: 0.6cqw 0 0;
+  font-size: 1.05cqw;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--rb-orange);
+}
+
+/* Avatar / Destination Pill Stack */
+.rb-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rb-circle-thumb {
+  width: 3.35cqw;
+  height: 3.35cqw;
+  border-radius: 999px;
+  border: 0.16cqw solid #ffffff;
+  box-shadow: 0 0.25cqw 0.6cqw rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+  margin-left: -0.75cqw;
+  flex-shrink: 0;
+  background: #e0f2fe;
+}
+
+.rb-circle-thumb:first-child {
+  margin-left: 0;
+}
+
+.rb-circle-pill-count {
+  width: 3.5cqw;
+  height: 3.5cqw;
+  border-radius: 999px;
+  border: 0.16cqw solid #ffffff;
+  background: linear-gradient(135deg, #1d9bf0 0%, #0369a1 100%);
+  color: #ffffff;
+  font-size: 1.12cqw;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -0.75cqw;
+  box-shadow: 0 0.35cqw 0.8cqw rgba(2, 132, 199, 0.35);
+  flex-shrink: 0;
+}
+
+/* Hero Ground & 2 Buses */
+.rb-hero__shadow {
+  position: absolute;
+  bottom: 2.2%;
+  width: 41cqw;
+  height: 3.2cqw;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(20, 26, 38, 0.48) 0%, rgba(20, 26, 38, 0.16) 52%, rgba(20, 26, 38, 0) 75%);
+  z-index: 9;
+  opacity: 0;
+}
+
+.rb-hero__shadow--left { left: 4.5%; }
+.rb-hero__shadow--right { right: 4.5%; }
+
+.rb-hero.rb-play .rb-hero__shadow--left {
+  animation: rbShadowAppear 1.1s var(--rb-ease-out) 1.5s forwards;
+}
+.rb-hero.rb-play .rb-hero__shadow--right {
+  animation: rbShadowAppear 1.1s var(--rb-ease-out) 1.62s forwards;
+}
+
+@keyframes rbShadowAppear {
+  0% { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.rb-hero__bus-wrap {
+  position: absolute;
+  bottom: 4.2%;
+  width: 44.5cqw;
+  z-index: 12;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.rb-hero__bus-wrap--left { left: 3.6%; }
+.rb-hero__bus-wrap--right { right: 3.6%; }
+
+.rb-hero__bus-bob {
+  position: relative;
+  width: 100%;
+}
+
+.rb-hero__bus-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rb-hero.rb-play .rb-hero__bus-wrap--left {
+  animation: rbBusArriveLeft 1.25s var(--rb-ease-out) 1.4s forwards;
+}
+.rb-hero.rb-play .rb-hero__bus-wrap--right {
+  animation: rbBusArriveRight 1.25s var(--rb-ease-out) 1.52s forwards;
+}
+
+@keyframes rbBusArriveLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44cqw, 1.5cqw, 0) scale(0.88);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes rbBusArriveRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(44cqw, 1.5cqw, 0) scale(0.88);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Subtle idle bus suspension bob */
+.rb-hero.rb-is-visible .rb-hero__bus-bob {
+  animation: rbBusBob 3.4s ease-in-out 2.8s infinite;
+}
+.rb-hero.rb-is-visible .rb-hero__bus-wrap--right .rb-hero__bus-bob {
+  animation-delay: 3.5s;
+}
+
+@keyframes rbBusBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -0.32cqw, 0); }
+}
+
+/* Glowing blue headlights on Hero buses */
+.rb-headlight-glow {
+  position: absolute;
+  width: 3.8cqw;
+  height: 3.8cqw;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(56, 189, 248, 0.85) 38%, rgba(56, 189, 248, 0) 74%);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+.rb-hero.rb-is-visible .rb-headlight-glow {
+  animation: rbHeadlightPulse 2.4s ease-in-out infinite;
+}
+
+.rb-hero__hl-l1 { left: 66.5%; top: 73.5%; }
+.rb-hero__hl-l2 { left: 88.2%; top: 72.2%; animation-delay: 0.3s; }
+.rb-hero__hl-r1 { left: 7.8%; top: 72.2%; }
+.rb-hero__hl-r2 { left: 29.8%; top: 73.5%; animation-delay: 0.3s; }
+
+@keyframes rbHeadlightPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.86); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+/* ==========================================================================
+   SECTION B – TRUST STRIP (16:9, road zoom-up bus + 3 navy glass cards)
+   ========================================================================== */
+.rb-trust .rb-stage {
+  aspect-ratio: 16 / 9;
+  background: #06204e;
+}
+
+.rb-trust__bg {
+  object-position: center center;
+}
+
+/* Subtle drifting cloud puffs in sky */
+.rb-trust__cloud {
+  position: absolute;
+  top: 7%;
+  width: 17cqw;
+  z-index: 2;
+  opacity: 0.38;
+}
+.rb-trust__cloud--1 { left: 8%; }
+.rb-trust__cloud--2 { right: 10%; top: 12%; }
+
+.rb-trust.rb-is-visible .rb-trust__cloud--1 {
+  animation: rbCloudDriftRight 28s linear infinite;
+}
+.rb-trust.rb-is-visible .rb-trust__cloud--2 {
+  animation: rbCloudDriftLeft 34s linear infinite;
+}
+
+/* 3 Top Dark-Navy Glass Cards */
+.rb-trust__cards {
+  position: absolute;
+  top: 4.5%;
+  left: 3.4%;
+  right: 3.4%;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2cqw;
+}
+
+.rb-trust-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.15cqw;
+  padding: 1.25cqw 1.45cqw 1.55cqw;
+  border-radius: 1.3cqw;
+  background: linear-gradient(135deg, rgba(14, 52, 128, 0.90) 0%, rgba(6, 32, 78, 0.94) 100%);
+  border: 0.1cqw solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 1cqw 2.4cqw rgba(3, 12, 34, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, -3.2cqw, 0);
+}
+
+.rb-trust.rb-play .rb-trust-card:nth-child(1) {
+  animation: rbTrustCardDrop 0.65s var(--rb-ease-out) 0.55s forwards;
+}
+.rb-trust.rb-play .rb-trust-card:nth-child(2) {
+  animation: rbTrustCardDrop 0.65s var(--rb-ease-out) 1.05s forwards;
+}
+.rb-trust.rb-play .rb-trust-card:nth-child(3) {
+  animation: rbTrustCardDrop 0.65s var(--rb-ease-out) 1.55s forwards;
+}
+
+@keyframes rbTrustCardDrop {
+  0% { opacity: 0; transform: translate3d(0, -3.2cqw, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.rb-trust-card__icon {
+  width: 3.9cqw;
+  height: 3.9cqw;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0e3480;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0.35cqw 0.9cqw rgba(0, 0, 0, 0.25);
+}
+
+.rb-trust-card__icon svg {
+  width: 2.1cqw;
+  height: 2.1cqw;
+}
+
+.rb-trust-card__text {
+  min-width: 0;
+}
+
+.rb-trust-card__title {
+  margin: 0;
+  font-size: 1.55cqw;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.rb-trust-card__sub {
+  margin: 0.35cqw 0 0;
+  font-size: 1.02cqw;
+  line-height: 1.25;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+/* Thin cyan/blue progress line inside bottom of each card (scaleX GPU-only) */
+.rb-trust-card__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.32cqw;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 60%, #7dd3fc 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.rb-trust.rb-play .rb-trust-card:nth-child(1) .rb-trust-card__line {
+  animation: rbLineFill 0.8s var(--rb-ease-out) 0.95s forwards;
+}
+.rb-trust.rb-play .rb-trust-card:nth-child(2) .rb-trust-card__line {
+  animation: rbLineFill 0.8s var(--rb-ease-out) 1.45s forwards;
+}
+.rb-trust.rb-play .rb-trust-card:nth-child(3) .rb-trust-card__line {
+  animation: rbLineFill 0.8s var(--rb-ease-out) 1.95s forwards;
+}
+
+@keyframes rbLineFill {
+  0% { transform: scaleX(0); opacity: 0.4; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+/* Front-view Bus zooming from highway vanishing point */
+.rb-trust__bus-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  width: 32cqw;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 12;
+}
+
+.rb-trust__bus-drive {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 62%;
+  opacity: 0;
+  transform: translate3d(0, -10.5cqw, 0) scale(0.08);
+  will-change: transform, opacity;
+}
+
+.rb-trust.rb-play .rb-trust__bus-drive {
+  animation: rbBusZoomIn 2.2s var(--rb-ease-out) 0.15s forwards;
+}
+
+@keyframes rbBusZoomIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10.5cqw, 0) scale(0.08);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.rb-trust__bus-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -2%;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(4, 9, 20, 0.72) 0%, rgba(4, 9, 20, 0) 74%);
+  z-index: -1;
+}
+
+.rb-trust__bus-idle {
+  position: relative;
+  width: 100%;
+}
+
+.rb-trust.rb-is-visible .rb-trust__bus-idle {
+  animation: rbBusBob 3s ease-in-out 2.5s infinite;
+}
+
+.rb-trust__bus-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rb-trust__hl {
+  position: absolute;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(125, 211, 252, 0.85) 35%, rgba(56, 189, 248, 0) 72%);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+}
+
+.rb-trust.rb-is-visible .rb-trust__hl {
+  animation: rbHeadlightPulse 2.2s ease-in-out 2.2s infinite;
+}
+
+.rb-trust__hl--left { left: 19%; top: 70%; }
+.rb-trust__hl--right { right: 19%; top: 70%; animation-delay: 2.5s; }
+
+/* ==========================================================================
+   SECTION C – ROUTES BANNER (16:5.5 wide banner, Chennai Central & endless loop)
+   ========================================================================== */
+.rb-routes .rb-stage {
+  aspect-ratio: 16 / 5.5;
+  background: #0774df;
+}
+
+.rb-routes__bg {
+  object-fit: cover;
+  object-position: 50% 84%;
+}
+
+/* Soft drifting clouds over sky above Chennai Central */
+.rb-routes__cloud {
+  position: absolute;
+  top: 20%;
+  width: 15cqw;
+  z-index: 2;
+  opacity: 0.45;
+}
+.rb-routes__cloud--1 { left: 6%; }
+.rb-routes__cloud--2 { right: 12%; top: 24%; width: 12cqw; }
+
+.rb-routes.rb-is-visible .rb-routes__cloud--1 {
+  animation: rbCloudDriftRight 24s linear infinite;
+}
+.rb-routes.rb-is-visible .rb-routes__cloud--2 {
+  animation: rbCloudDriftLeft 30s linear infinite;
+}
+
+/* Top Solid Navy Header Panel */
+.rb-routes__panel {
+  position: absolute;
+  top: 4.5%;
+  left: 2.8%;
+  right: 2.8%;
+  z-index: 16;
+  border-radius: min(30px, 2.2cqw);
+  background: linear-gradient(90deg, #06204e 0%, #0e3480 48%, #06204e 100%);
+  box-shadow: 0 1cqw 2.4cqw rgba(4, 15, 42, 0.42), inset 0 0.08cqw 0 rgba(255, 255, 255, 0.22);
+  padding: 0.85cqw 1.3cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.35cqw;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, -2.5cqw, 0);
+}
+
+.rb-routes.rb-play .rb-routes__panel {
+  animation: rbPanelDrop 0.68s var(--rb-ease-out) 0.15s forwards;
+}
+
+@keyframes rbPanelDrop {
+  0% { opacity: 0; transform: translate3d(0, -2.5cqw, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Top-edge cyan traveling highlight bar */
+.rb-routes__edge-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28%;
+  height: 0.22cqw;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0) 0%, #38bdf8 50%, rgba(56, 189, 248, 0) 100%);
+  opacity: 0.95;
+  transform: translate3d(-110%, 0, 0);
+}
+
+.rb-routes.rb-is-visible .rb-routes__edge-glow {
+  animation: rbEdgeSweep 4.2s linear infinite;
+}
+
+@keyframes rbEdgeSweep {
+  0% { transform: translate3d(-110%, 0, 0); }
+  100% { transform: translate3d(460%, 0, 0); }
+}
+
+/* Soft diagonal shine across panel every ~5s */
+.rb-routes__panel-shine {
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 18%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translate3d(-180%, 0, 0) skewX(-22deg);
+  z-index: 1;
+}
+
+.rb-routes.rb-is-visible .rb-routes__panel-shine {
+  animation: rbPanelShine 5.2s ease-in-out infinite;
+}
+
+@keyframes rbPanelShine {
+  0%, 70% { transform: translate3d(-180%, 0, 0) skewX(-22deg); opacity: 0; }
+  80% { opacity: 1; }
+  100% { transform: translate3d(720%, 0, 0) skewX(-22deg); opacity: 0; }
+}
+
+/* Logo white rounded card */
+.rb-routes__logo-card {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 1.2cqw;
+  padding: 0.45cqw 0.85cqw;
+  width: 11.4cqw;
+  height: 5.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0.3cqw 0.9cqw rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.rb-routes.rb-play .rb-routes__logo-card {
+  animation: rbLogoOvershoot 0.65s var(--rb-ease-spring) 0.35s forwards;
+}
+
+@keyframes rbLogoOvershoot {
+  0% { opacity: 0; transform: scale(0.76); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.rb-routes__logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* OUR ROUTES + Book with Rethanesh */
+.rb-routes__heading-wrap {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translate3d(-1.5cqw, 0, 0);
+}
+
+.rb-routes.rb-play .rb-routes__heading-wrap {
+  animation: rbTextSlide 0.55s var(--rb-ease-out) 0.5s forwards;
+}
+
+@keyframes rbTextSlide {
+  0% { opacity: 0; transform: translate3d(-1.5cqw, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.rb-routes__title {
+  margin: 0;
+  font-size: 1.58cqw;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.rb-routes__subtitle {
+  margin: 0.25cqw 0 0;
+  font-size: 0.96cqw;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--rb-light-blue);
+}
+
+/* Thin vertical divider */
+.rb-routes__divider {
+  width: 0.1cqw;
+  align-self: stretch;
+  margin: 0.35cqw 0;
+  background: rgba(147, 197, 253, 0.28);
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+/* 3x2 Route Pill Grid (column-first so paired routes stack cleanly like video ref) */
+.rb-routes__grid {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  gap: 0.55cqw 0.9cqw;
+}
+
+.rb-route-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.42cqw 0.78cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 0.08cqw solid rgba(56, 189, 248, 0.28);
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 1.2cqw, 0);
+}
+
+.rb-routes.rb-play .rb-route-chip {
+  animation: rbChipRise 0.5s var(--rb-ease-out) var(--rb-delay, 0.55s) forwards;
+}
+
+@keyframes rbChipRise {
+  0% { opacity: 0; transform: translate3d(0, 1.2cqw, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.rb-chip-dot {
+  width: 0.48cqw;
+  height: 0.48cqw;
+  border-radius: 999px;
+  background: var(--rb-cyan);
+  box-shadow: 0 0 0.5cqw rgba(56, 189, 248, 0.9);
+  flex-shrink: 0;
+}
+
+.rb-routes.rb-is-visible .rb-chip-dot {
+  animation: rbDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes rbDotPulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.6; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.rb-chip-origin {
+  font-size: 0.92cqw;
+  font-weight: 500;
+  color: var(--rb-light-blue);
+  letter-spacing: 0.01em;
+}
+
+.rb-chip-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55cqw;
+  height: 0.9cqw;
+  color: var(--rb-cyan);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rb-chip-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rb-chip-arrow-glint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translate3d(-120%, 0, 0);
+}
+
+.rb-routes.rb-is-visible .rb-chip-arrow-glint {
+  animation: rbArrowGlide 2.2s ease-in-out infinite;
+}
+
+@keyframes rbArrowGlide {
+  0% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: translate3d(220%, 0, 0); opacity: 0; }
+}
+
+.rb-chip-dest {
+  font-size: 0.95cqw;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+/* Endless Driving Bus Fleet Lane across Chennai Central road */
+.rb-routes__road-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.2%;
+  height: 36%;
+  z-index: 12;
+  overflow: hidden;
+}
+
+.rb-bus-runner {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 27cqw;
+  will-change: transform;
+  transform: translate3d(-34cqw, 0, 0);
+}
+
+.rb-routes.rb-is-visible .rb-bus-runner {
+  animation: rbDriveAcross var(--rb-drive-dur, 11s) linear var(--rb-drive-delay, 0s) infinite;
+}
+
+@keyframes rbDriveAcross {
+  0% { transform: translate3d(-34cqw, 0, 0); }
+  100% { transform: translate3d(106cqw, 0, 0); }
+}
+
+.rb-bus-runner__chassis {
+  position: relative;
+  width: 100%;
+}
+
+.rb-routes.rb-is-visible .rb-bus-runner__chassis {
+  animation: rbBusRoadBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes rbBusRoadBounce {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -0.14cqw, 0); }
+}
+
+.rb-bus-runner__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rb-bus-runner__shadow {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: -2%;
+  height: 1.2cqw;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10, 15, 26, 0.55) 0%, rgba(10, 15, 26, 0) 75%);
+  z-index: -1;
+}
+
+/* Wheel spin overlays aligned cleanly over rear & front rims of bus-blue-side.webp */
+.rb-wheel {
+  position: absolute;
+  width: 2.35cqw;
+  height: 2.35cqw;
+  border-radius: 999px;
+  border: 0.14cqw dashed rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 0 0.1cqw rgba(15, 23, 42, 0.35);
+  opacity: 0.82;
+}
+
+.rb-wheel--rear { left: 21.8%; bottom: 2.8%; }
+.rb-wheel--front { left: 72.1%; bottom: 2.8%; }
+
+.rb-routes.rb-is-visible .rb-wheel {
+  animation: rbWheelSpin 0.55s linear infinite;
+}
+
+@keyframes rbWheelSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   PREFERS REDUCED MOTION: Show crisp static final composition, zero motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .rb-hero *,
+  .rb-trust *,
+  .rb-routes * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .rb-hero__wash {
+    opacity: 0 !important;
+  }
+
+  .rb-stat-card,
+  .rb-hero__shadow,
+  .rb-hero__bus-wrap,
+  .rb-trust-card,
+  .rb-trust__bus-drive,
+  .rb-routes__panel,
+  .rb-routes__logo-card,
+  .rb-routes__heading-wrap,
+  .rb-route-chip {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rb-trust-card__line {
+    transform: scaleX(1) !important;
+  }
+
+  /* Place two static showcase buses evenly across the road in reduced-motion mode */
+  .rb-bus-runner:nth-child(1) {
+    transform: translate3d(16cqw, 0, 0) !important;
+  }
+  .rb-bus-runner:nth-child(2) {
+    transform: translate3d(58cqw, 0, 0) !important;
+  }
+  .rb-bus-runner:nth-child(3) {
+    display: none !important;
+  }
+}
